@@ -1,0 +1,37 @@
+﻿# MODIFIED: adapted task to generate the industry analysis.
+industry_research_task:
+  description: >
+    Research the {industry_name} industry comprehensively.
+
+    Focus on:
+    1. Current market size, growth rate, and maturity stage
+    2. Value chain and core business model patterns
+    3. Demand-side and supply-side dynamics
+    4. Key policy, technology, and macro factors affecting the industry
+    5. Major risks and constraints in the near term
+
+    Use reliable and recent sources where possible, and keep findings structured.
+  expected_output: >
+    A comprehensive research document with well-organized sections covering the current status of {industry_name}, key market structure details, and major driving and constraining factors. Include specific facts,figures, and examples where relevant.
+  agent: industry_researcher
+
+industry_analysis_task:
+  description: >
+    Analyze the research findings and create a comprehensive report on {industry_name}.
+    Your report should include exactly these three sections as H2 headings:
+    1. Industry Status
+    2. Major Players
+    3. Development Trends
+
+    Requirements:
+    - Keep each section concise, evidence-based, and business-relevant.
+    - Use clear bullet points where appropriate.
+    - Do not fabricate facts not supported by research context.
+  expected_output: >
+    A polished industry analysis report in markdown with three clear sections:
+    Industry Status, Major Players, and Development Trends. Include concrete facts,
+    examples, and practical insights.
+  agent: industry_analyst
+  context:
+    - industry_research_task
+  output_file: output/industry_analysis.md
